@@ -13,8 +13,8 @@ describe("loading items", () => {
                 HttpResponse.json([
                     { id: 1, label: "Buy milk", isDone: false, createdAt: 1 },
                     { id: 2, label: "Walk the dog", isDone: true, createdAt: 2, finishedAt: 3 },
-                ]),
-            ),
+                ])
+            )
         );
 
         render(<App />);
