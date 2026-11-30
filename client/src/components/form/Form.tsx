@@ -28,10 +28,10 @@ export const Form = (props: FormProps) => {
             }}
         >
             <Input value={inputValue} onValueChange={(value) => setInputValue(value)} />
-            <Button type={"submit"}>
+            <Button type={"submit"} label="Save">
                 <CheckIcon />
             </Button>
-            <Button type={"reset"}>
+            <Button type={"reset"} label="Cancel">
                 <Cross1Icon />
             </Button>
         </form>
