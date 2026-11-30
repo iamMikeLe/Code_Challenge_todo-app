@@ -14,8 +14,6 @@ The task list and restrictions are in `README.md`.
   `pnpm -C client exec prettier --check "src/**/*.ts*"` - the individual checks (the `lint` and
   `format` scripts change files; these don't)
 - `pnpm check` - all of the above in order; must pass before a PR (the `/check` command runs it).
-  It doesn't exist yet; until it does, run the type check and the format check above. Lint doesn't
-  run yet.
 
 ## Structure
 
