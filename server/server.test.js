@@ -1,10 +1,11 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-const realDataFile = path.join(import.meta.dirname, "db.json");
+const realDataFile = fileURLToPath(new URL("./db.json", import.meta.url));
 let temporaryDirectory;
 let app;
 
