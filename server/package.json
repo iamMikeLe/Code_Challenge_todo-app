@@ -8,5 +8,9 @@
     },
     "dependencies": {
         "json-server": "^0.17.4"
+    },
+    "devDependencies": {
+        "supertest": "^7.3.2",
+        "vitest": "^5.1.2"
     }
 }
