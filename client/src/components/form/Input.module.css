@@ -1,3 +1,20 @@
 .input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    font: inherit;
+    color: var(--olive-12);
+    background: var(--olive-1);
+    border: 1px solid var(--olive-7);
+    border-radius: 4px;
+}
 
+.input:hover {
+    border-color: var(--olive-8);
+}
+
+.input:focus-visible {
+    outline: 2px solid var(--grass-8);
+    outline-offset: 1px;
+    border-color: var(--grass-9);
 }
