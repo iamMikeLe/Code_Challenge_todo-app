@@ -11,6 +11,8 @@ export const Input = (props: InputProps) => {
     return (
         <input
             className={styles.input}
+            aria-label="Item label"
+            autoFocus
             value={value}
             onChange={(e) => {
                 const value = e.currentTarget.value;
