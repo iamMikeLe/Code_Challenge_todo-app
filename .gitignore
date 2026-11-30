@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 client/storybook-static
+
+# Claude Code
+.claude/worktrees/
+.claude/settings.local.json
