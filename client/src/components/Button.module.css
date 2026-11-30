@@ -1,0 +1,36 @@
+.button {
+    all: unset;
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--grass-9);
+    outline-offset: 2px;
+}
+
+.button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.primary {
+    width: 25px;
+    height: 25px;
+
+    background-color: var(--grass-9);
+    border: 1px solid var(--olive-9);
+    border-radius: 50%;
+
+    color: #fff;
+}
+
+.ghost {
+    padding: 4px;
+    border-radius: 4px;
+}
