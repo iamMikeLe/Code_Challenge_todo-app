@@ -1,19 +1,20 @@
-const fs = require("node:fs");
-const os = require("node:os");
-const path = require("node:path");
-const request = require("supertest");
-const { afterAll, beforeAll, describe, expect, it } = require("vitest");
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import request from "supertest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-const realDataFile = path.join(__dirname, "db.json");
+const realDataFile = path.join(import.meta.dirname, "db.json");
 let temporaryDirectory;
 let app;
 
-beforeAll(() => {
+beforeAll(async () => {
     temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "todo-server-"));
     const temporaryDataFile = path.join(temporaryDirectory, "db.json");
     fs.copyFileSync(realDataFile, temporaryDataFile);
     process.env.DB_FILE = temporaryDataFile;
-    ({ app } = require("./server"));
+    // Imported after DB_FILE is set, because the server reads it on load.
+    ({ app } = (await import("./server.js")).default);
 });
 
 afterAll(() => {
