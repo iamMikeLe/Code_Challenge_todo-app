@@ -4,9 +4,14 @@
     "version": "1.0.0",
     "scripts": {
         "start": "node server.js",
-        "dev": "node --watch server.js"
+        "dev": "node --watch server.js",
+        "test": "vitest run"
     },
     "dependencies": {
         "json-server": "^0.17.4"
+    },
+    "devDependencies": {
+        "supertest": "^7.3.2",
+        "vitest": "^3.2.7"
     }
 }

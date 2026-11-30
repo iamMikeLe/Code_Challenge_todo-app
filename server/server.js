@@ -1,12 +1,16 @@
+const path = require("node:path");
 const jsonServer = require("json-server");
-const server = jsonServer.create();
-const router = jsonServer.router("db.json");
+
+const dataFile = process.env.DB_FILE || path.join(__dirname, "db.json");
+const port = Number(process.env.PORT) || 3000;
+const app = jsonServer.create();
+const router = jsonServer.router(dataFile);
 const middlewares = jsonServer.defaults();
 
-server.use(middlewares);
+app.use(middlewares);
 
-server.use(jsonServer.bodyParser);
-server.use((req, res, next) => {
+app.use(jsonServer.bodyParser);
+app.use((req, res, next) => {
     if (req.method === "POST") {
         req.body.createdAt = Date.now();
     }
@@ -14,7 +18,12 @@ server.use((req, res, next) => {
 });
 
 // Use default router
-server.use(router);
-server.listen(3000, () => {
-    console.log("JSON Server is running");
-});
+app.use(router);
+
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`JSON Server is running on port ${port}`);
+    });
+}
+
+module.exports = { app };

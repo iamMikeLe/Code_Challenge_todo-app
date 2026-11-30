@@ -7,8 +7,8 @@ The task list and restrictions are in `README.md`.
 ## Commands
 
 - `pnpm install` (repo root) - install dependencies
-- `pnpm -C server dev` - run the API on port 3000. It writes to `server/db.json`; until the server
-  takes a data path, run `git checkout -- server/db.json` after manual runs.
+- `pnpm -C server dev` - run the API (port 3000, or `PORT=<port>`). It writes to `server/db.json`; to use another file,
+  set `DB_FILE=<path>` (a temporary copy), or run `git checkout -- server/db.json` after manual runs.
 - `pnpm -C client dev` - run the app; `pnpm -C client dev:storybook` - run Storybook on port 6006
 - `pnpm -C client exec tsc --noEmit`, `pnpm -C client exec eslint "src/**/*.ts*"`,
   `pnpm -C client exec prettier --check "src/**/*.ts*"` - the individual checks (the `lint` and
@@ -95,7 +95,7 @@ server/
   - server (Vitest, supertest): endpoints tested in-process against a temporary copy of `db.json`,
     never the real file;
   - story: visual states only, no play functions.
-- No test tooling is installed yet; these layers describe where each kind of test goes once it is.
+- Run them with `pnpm -C client test` and `pnpm -C server test` (one run, no watch); `pnpm check` runs both.
 - jsdom doesn't apply CSS, so purely visual states (hover, focus styling, layout) are shown in
   stories and checked by eye, not asserted in unit tests.
 - Per feature: one test for the main success case and one for failure or an edge case. No snapshots,
