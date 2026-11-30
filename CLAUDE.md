@@ -1,6 +1,6 @@
 # To-do app
 
-Datamole's React / TypeScript assignment: a to-do list app. A pnpm workspace with `client/` (React 19,
+A to-do list app. A pnpm workspace with `client/` (React 19,
 Vite 6, strict TypeScript, CSS Modules, Radix primitives, Storybook 9) and `server/` (json-server 0.17,
 CommonJS, data in `server/db.json`). The task list and restrictions are in `README.md`.
 
@@ -50,8 +50,8 @@ server/
   `ListItem.module.css`; a story is `client/src/components/stories/ListItem.stories.tsx`; a server
   middleware is in `server/server.js`. The first data hook and API module set that pattern.
 - Named exports only (config files and Storybook `meta` defaults excepted).
-- Strict TypeScript: no `any`, no `as` casts except `as const` (partial mocks in tests excepted), no
-  `@ts-ignore` / `@ts-expect-error` without a one-line reason. New stories use
+- Strict TypeScript: no `any`, no `as` casts except `as const`, a server response cast inside the
+  client API module, and partial mocks in tests, no `@ts-ignore` / `@ts-expect-error` without a one-line reason. New stories use
   `satisfies Meta<typeof X>`.
 - Components stay presentational; server data and API calls live in hooks or containers.
 - `useMemo` / `useCallback` only for measurably expensive work or memoized children.
