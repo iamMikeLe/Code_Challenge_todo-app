@@ -11,7 +11,7 @@ describe("Button", () => {
         render(
             <Button label="Add item" onClick={onClick}>
                 <PlusIcon />
-            </Button>,
+            </Button>
         );
 
         await userEvent.click(screen.getByRole("button", { name: "Add item" }));
@@ -26,7 +26,7 @@ describe("Button", () => {
                 <Button type="submit" label="Save">
                     <PlusIcon />
                 </Button>
-            </form>,
+            </form>
         );
 
         await userEvent.click(screen.getByRole("button", { name: "Save" }));
