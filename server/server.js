@@ -2,6 +2,7 @@ const path = require("node:path");
 const jsonServer = require("json-server");
 
 const dataFile = process.env.DB_FILE || path.join(__dirname, "db.json");
+const port = Number(process.env.PORT) || 3000;
 const app = jsonServer.create();
 const router = jsonServer.router(dataFile);
 const middlewares = jsonServer.defaults();
@@ -20,8 +21,8 @@ app.use((req, res, next) => {
 app.use(router);
 
 if (require.main === module) {
-    app.listen(3000, () => {
-        console.log("JSON Server is running");
+    app.listen(port, () => {
+        console.log(`JSON Server is running on port ${port}`);
     });
 }
 

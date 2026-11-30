@@ -7,7 +7,7 @@ The task list and restrictions are in `README.md`.
 ## Commands
 
 - `pnpm install` (repo root) - install dependencies
-- `pnpm -C server dev` - run the API on port 3000. It writes to `server/db.json`; to use another file,
+- `pnpm -C server dev` - run the API (port 3000, or `PORT=<port>`). It writes to `server/db.json`; to use another file,
   set `DB_FILE=<path>` (a temporary copy), or run `git checkout -- server/db.json` after manual runs.
 - `pnpm -C client dev` - run the app; `pnpm -C client dev:storybook` - run Storybook on port 6006
 - `pnpm -C client exec tsc --noEmit`, `pnpm -C client exec eslint "src/**/*.ts*"`,
