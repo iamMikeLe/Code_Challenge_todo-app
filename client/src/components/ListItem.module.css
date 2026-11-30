@@ -1,8 +1,12 @@
 .item {
     display: flex;
     align-items: center;
+    gap: 15px;
+
+    min-height: 25px;
+    padding: 4px 0;
 }
 
 .label {
-    margin-left: 15px;
+    line-height: 25px;
 }
