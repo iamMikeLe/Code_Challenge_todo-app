@@ -17,7 +17,7 @@ export type LiteeItemProp = {
 };
 
 export const ListItem = (props: LiteeItemProp) => {
-    const { label, isDone, onItemLabelEdit, onItemDoneToggle } = props;
+    const { label, isDone, onItemLabelEdit, onItemDoneToggle, onItemDelete } = props;
 
     const checkboxId = useId();
     const [isEditing, setIsEditing] = useState(false);
@@ -50,7 +50,7 @@ export const ListItem = (props: LiteeItemProp) => {
                 {label}
             </label>
             <div className={styles.actions}>
-                <Button label="Delete">
+                <Button label="Delete" onClick={onItemDelete}>
                     <TrashIcon />
                 </Button>
                 <Button ref={editButtonReference} label="Edit" onClick={() => setIsEditing(true)}>

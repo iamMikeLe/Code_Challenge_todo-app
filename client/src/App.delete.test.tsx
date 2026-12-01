@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
@@ -26,7 +26,7 @@ describe("deleting an item", () => {
         await screen.findByText("Buy milk");
         await userEvent.click(screen.getAllByRole("button", { name: "Delete" })[0]);
 
-        expect(screen.queryByText("Buy milk")).not.toBeInTheDocument();
+        await waitFor(() => expect(screen.queryByText("Buy milk")).not.toBeInTheDocument());
         expect(deletedPath).toBe("/items/1");
         expect(screen.getByText("Walk the dog")).toBeInTheDocument();
     });
