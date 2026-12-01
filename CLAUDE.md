@@ -10,7 +10,7 @@ The task list and restrictions are in `README.md`.
 - `pnpm -C server dev` - run the API (port 3000, or `PORT=<port>`). It writes to `server/db.json`; to use another file,
   set `DB_FILE=<path>` (a temporary copy), or run `git checkout -- server/db.json` after manual runs.
 - `pnpm -C client dev` - run the app; `pnpm -C client dev:storybook` - run Storybook on port 6006
-- `pnpm -C client exec tsc --noEmit`, `pnpm -C client exec eslint "src/**/*.ts*"`,
+- `pnpm -C client exec tsc --noEmit`, `pnpm -C client exec tsc --noEmit -p tsconfig.node.json` (config files), `pnpm -C client exec eslint "src/**/*.ts*"`,
   `pnpm -C client exec prettier --check "src/**/*.ts*"` - the individual checks (the `lint` and
   `format` scripts change files; these don't)
 - `pnpm check` - all of the above in order; must pass before a PR (the `/check` command runs it).

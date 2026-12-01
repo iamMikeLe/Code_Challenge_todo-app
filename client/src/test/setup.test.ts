@@ -12,6 +12,8 @@ describe("test setup", () => {
     });
 
     it("errors on a request without a handler", async () => {
-        await expect(fetch("http://localhost:3000/unhandled")).rejects.toThrow();
+        await expect(fetch("http://localhost:3000/unhandled")).rejects.toMatchObject({
+            cause: { message: expect.stringContaining("[MSW] Cannot bypass a request") },
+        });
     });
 });
