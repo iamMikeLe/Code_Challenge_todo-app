@@ -51,6 +51,7 @@ export const useItems = () => {
         try {
             const updatedItem = await (isDone ? markItemDone(id) : markItemTodo(id));
             replaceItem(() => updatedItem);
+            setError(null);
         } catch {
             replaceItem((item) => ({ ...item, isDone: !isDone }));
         }
