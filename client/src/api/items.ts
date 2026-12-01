@@ -6,7 +6,7 @@ export type Item = {
     finishedAt?: number;
 };
 
-const apiUrl = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
+const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 export const getItems = async (): Promise<Item[]> => {
     const response = await fetch(`${apiUrl}/items`);
@@ -14,4 +14,16 @@ export const getItems = async (): Promise<Item[]> => {
         throw new Error(`Could not load the items (status ${response.status})`);
     }
     return (await response.json()) as Item[];
+};
+
+export const addItem = async (label: string): Promise<Item> => {
+    const response = await fetch(`${apiUrl}/items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ label, isDone: false }),
+    });
+    if (!response.ok) {
+        throw new Error(`Could not add the item (status ${response.status})`);
+    }
+    return (await response.json()) as Item;
 };
