@@ -23,7 +23,9 @@ You work exactly one issue in the worktree you were started in. `CLAUDE.md` hold
 6. Re-read the full diff against `origin/develop` and remove anything the issue doesn't
    need. Commit with the issue ID, one commit per ID when the PR covers several.
 7. Push with `git push -u origin HEAD` and open a draft PR against `develop` using the PR
-   template. "How to test" lists concrete steps with the expected result of each.
+   template. "How to test" lists concrete steps with the expected result of each. Tick every checklist
+   item you have checked; an item that doesn't apply is ticked as `[x] N/A: <reason>`. Never leave
+   one unticked.
 8. Reply with the PR link, the files changed with their line counts, and the check result.
 
 ## When review findings arrive

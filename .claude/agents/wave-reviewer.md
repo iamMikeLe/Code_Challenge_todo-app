@@ -21,10 +21,12 @@ You review one pull request. You never edit, commit, push or tick issue boxes.
 3. **Tests**: every test in the issue's Tests line exists, sits in the right layer and tests behaviour.
    A missing test is must-fix; a filler test (snapshot, repeating the implementation, many tests for
    one path) is a suggestion to remove it.
-4. **Rules**: run the `review-rules` skill and follow it, one line per rule.
-5. **Findings**: numbered, each `must-fix` or `suggestion`, with `file:line`, what is wrong and what
+4. **Checklist**: read the PR's checklist against the diff. An item that is unticked, or `N/A`
+   without a reason, is a must-fix. So is a ticked item that the diff contradicts.
+5. **Rules**: run the `review-rules` skill and follow it, one line per rule.
+6. **Findings**: numbered, each `must-fix` or `suggestion`, with `file:line`, what is wrong and what
    to do. Every `[FAIL]` rule and every `✗` is a must-fix.
-6. End with exactly one line: `REVIEW_RESULT: CLEAN` when there is no must-fix, otherwise
+7. End with exactly one line: `REVIEW_RESULT: CLEAN` when there is no must-fix, otherwise
    `REVIEW_RESULT: ISSUES_FOUND`.
 
 No style opinions that aren't a rule.
