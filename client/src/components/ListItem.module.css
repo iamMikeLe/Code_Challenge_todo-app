@@ -3,10 +3,17 @@
     align-items: center;
     gap: 15px;
 
-    min-height: 25px;
     padding: 4px 0;
 }
 
 .label {
     line-height: 25px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-left: auto;
 }
