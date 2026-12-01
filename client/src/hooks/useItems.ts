@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { addItem, getItems, type Item } from "../api/items";
+import { addItem, getItems, updateItemLabel, type Item } from "../api/items";
 
 export const useItems = () => {
     const [items, setItems] = useState<Item[]>([]);
@@ -33,5 +33,15 @@ export const useItems = () => {
         }
     };
 
-    return { items, isLoading, error, add };
+    const editLabel = async (id: number, label: string) => {
+        try {
+            const updatedItem = await updateItemLabel(id, label);
+            setItems((currentItems) => currentItems.map((item) => (item.id === id ? updatedItem : item)));
+            setError(null);
+        } catch {
+            setError("Could not save the item.");
+        }
+    };
+
+    return { items, isLoading, error, add, editLabel };
 };

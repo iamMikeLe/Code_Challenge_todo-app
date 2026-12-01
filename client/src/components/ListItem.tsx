@@ -1,9 +1,12 @@
 import { Pencil1Icon, TrashIcon } from "@radix-ui/react-icons";
-import React from "react";
+import React, { useRef, useState } from "react";
 import styles from "./ListItem.module.css";
+import formStyles from "./form/Form.module.css";
 
 import { Button } from "./Button";
 import { Checkbox } from "./Checkbox";
+import { Form } from "./form";
+import { useReturnFocus } from "../hooks/useReturnFocus";
 
 export type LiteeItemProp = {
     label: string;
@@ -14,7 +17,30 @@ export type LiteeItemProp = {
 };
 
 export const ListItem = (props: LiteeItemProp) => {
-    const { label, isDone, onItemLabelEdit, onItemDoneToggle, onItemDelete } = props;
+    const { label, isDone, onItemLabelEdit, onItemDoneToggle } = props;
+
+    const [isEditing, setIsEditing] = useState(false);
+    const editButtonReference = useRef<HTMLButtonElement>(null);
+    useReturnFocus(isEditing, editButtonReference);
+
+    if (isEditing) {
+        return (
+            <div className={styles.item}>
+                <div className={formStyles.row}>
+                    <Form
+                        initialValue={label}
+                        onSubmit={(newLabel) => {
+                            const trimmedLabel = newLabel.trim();
+                            if (!trimmedLabel) return;
+                            onItemLabelEdit(trimmedLabel);
+                            setIsEditing(false);
+                        }}
+                        onCancel={() => setIsEditing(false)}
+                    />
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className={styles.item}>
@@ -24,7 +50,7 @@ export const ListItem = (props: LiteeItemProp) => {
                 <Button label="Delete">
                     <TrashIcon />
                 </Button>
-                <Button label="Edit" onClick={() => onItemDelete()}>
+                <Button ref={editButtonReference} label="Edit" onClick={() => setIsEditing(true)}>
                     <Pencil1Icon />
                 </Button>
             </div>

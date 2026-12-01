@@ -1,9 +1,10 @@
 import { PlusIcon } from "@radix-ui/react-icons";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import styles from "./Header.module.css";
 
 import { Button } from "./Button";
 import { Form } from "./form";
+import { useReturnFocus } from "../hooks/useReturnFocus";
 
 type HeaderProps = {
     children: React.ReactNode;
@@ -13,6 +14,8 @@ type HeaderProps = {
 export const Header = (props: HeaderProps) => {
     const { children, onItemAdd } = props;
     const [isFormOpen, setIsFormOpen] = useState(false);
+    const addButtonReference = useRef<HTMLButtonElement>(null);
+    useReturnFocus(isFormOpen, addButtonReference);
 
     return (
         <header className={styles.header}>
@@ -29,7 +32,7 @@ export const Header = (props: HeaderProps) => {
                     onCancel={() => setIsFormOpen(false)}
                 />
             ) : (
-                <Button variant="primary" label="Add item" onClick={() => setIsFormOpen(true)}>
+                <Button ref={addButtonReference} variant="primary" label="Add item" onClick={() => setIsFormOpen(true)}>
                     <PlusIcon />
                 </Button>
             )}

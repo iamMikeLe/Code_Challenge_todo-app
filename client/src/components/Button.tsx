@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./Button.module.css";
 
-type ButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "aria-label"> & {
+type ButtonProps = Omit<React.ComponentProps<"button">, "aria-label"> & {
     variant?: "primary" | "ghost";
     /** Accessible name; required for icon-only buttons. */
     label?: string;
