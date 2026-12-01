@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
-import { App } from "../App";
-import { server } from "../test/setup";
+import { App } from "./App";
+import { server } from "./test/setup";
 
 const itemsUrl = "http://localhost:3000/items";
 
