@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Container } from "./components/Container";
 import { Layout } from "./components/Layout";
 import { List } from "./components/List";
@@ -5,7 +6,9 @@ import { ListItem } from "./components/ListItem";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { countItems } from "./items/countItems";
+import { useFocusAfterDelete } from "./hooks/useFocusAfterDelete";
 import { useItems } from "./hooks/useItems";
+import styles from "./App.module.css";
 import "./global.css";
 
 export const App = () => {
@@ -13,23 +16,31 @@ export const App = () => {
 
     const { todo, done } = countItems(items);
 
+    const rowsContainer = useRef<HTMLDivElement>(null);
+    const headerContainer = useRef<HTMLDivElement>(null);
+    const removeAndMoveFocus = useFocusAfterDelete(items, remove, rowsContainer, headerContainer);
+
     return (
         <Container>
             <Layout>
-                <Header onItemAdd={add}>To Do app</Header>
+                <div ref={headerContainer}>
+                    <Header onItemAdd={add}>To Do app</Header>
+                </div>
                 <List>
                     {isLoading && <p>Loading...</p>}
                     {error && <p role="alert">{error}</p>}
-                    {items.map((item) => (
-                        <ListItem
-                            key={item.id}
-                            label={item.label}
-                            isDone={item.isDone}
-                            onItemLabelEdit={(label) => editLabel(item.id, label)}
-                            onItemDoneToggle={(isDone) => toggleDone(item.id, isDone)}
-                            onItemDelete={() => remove(item.id)}
-                        />
-                    ))}
+                    <div ref={rowsContainer} className={styles.rows}>
+                        {items.map((item) => (
+                            <ListItem
+                                key={item.id}
+                                label={item.label}
+                                isDone={item.isDone}
+                                onItemLabelEdit={(label) => editLabel(item.id, label)}
+                                onItemDoneToggle={(isDone) => toggleDone(item.id, isDone)}
+                                onItemDelete={() => removeAndMoveFocus(item.id)}
+                            />
+                        ))}
+                    </div>
                 </List>
                 <Footer todoItems={todo} doneItems={done} />
             </Layout>

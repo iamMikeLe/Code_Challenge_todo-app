@@ -17,8 +17,9 @@
     background-color: var(--grass-3);
 }
 
-.checkbox:focus {
-    box-shadow: 0 2px 10px black;
+.checkbox:focus-visible {
+    outline: 2px solid var(--grass-9);
+    outline-offset: 2px;
 }
 
 .checkboxIndicator {

@@ -59,13 +59,16 @@ export const useItems = () => {
         }
     };
 
+    /** Resolves to whether the item was deleted. */
     const remove = async (id: number) => {
         try {
             await deleteItem(id);
             setItems((currentItems) => currentItems.filter((item) => item.id !== id));
             setError(null);
+            return true;
         } catch {
             setError("Could not delete the item.");
+            return false;
         }
     };
 

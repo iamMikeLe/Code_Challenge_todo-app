@@ -1,0 +1,4 @@
+/* Groups the rows so focus can move between them without changing the list layout. */
+.rows {
+    display: contents;
+}
