@@ -14,3 +14,9 @@
     border-color: var(--olive-6);
     border-radius: 5px;
 }
+
+/* The content above the footer takes the free space, so the footer stays at the bottom
+   and keeps its own top margin. */
+.layout > :nth-last-child(2) {
+    flex-grow: 1;
+}
