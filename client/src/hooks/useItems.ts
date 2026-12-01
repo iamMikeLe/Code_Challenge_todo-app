@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { addItem, getItems, updateItemLabel, type Item } from "../api/items";
+import { addItem, getItems, markItemDone, markItemTodo, updateItemLabel, type Item } from "../api/items";
 
 export const useItems = () => {
     const [items, setItems] = useState<Item[]>([]);
@@ -43,5 +43,18 @@ export const useItems = () => {
         }
     };
 
-    return { items, isLoading, error, add, editLabel };
+    const toggleDone = async (id: number, isDone: boolean) => {
+        const replaceItem = (replacement: (item: Item) => Item) =>
+            setItems((currentItems) => currentItems.map((item) => (item.id === id ? replacement(item) : item)));
+
+        replaceItem((item) => ({ ...item, isDone }));
+        try {
+            const updatedItem = await (isDone ? markItemDone(id) : markItemTodo(id));
+            replaceItem(() => updatedItem);
+        } catch {
+            replaceItem((item) => ({ ...item, isDone: !isDone }));
+        }
+    };
+
+    return { items, isLoading, error, add, editLabel, toggleDone };
 };
