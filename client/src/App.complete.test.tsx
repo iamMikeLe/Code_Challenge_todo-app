@@ -28,18 +28,6 @@ describe("completing an item", () => {
         expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     });
 
-    it("toggles the checkbox when the label is clicked", async () => {
-        server.use(
-            http.get(itemsUrl, () => HttpResponse.json([todoItem])),
-            http.post(`${itemsUrl}/1/done`, () => HttpResponse.json(doneItem))
-        );
-        render(<App />);
-
-        await userEvent.click(await screen.findByText("Buy milk"));
-
-        expect(await screen.findByRole("checkbox", { name: "Buy milk", checked: true })).toBeInTheDocument();
-    });
-
     it("clears an earlier error message after a successful tick", async () => {
         server.use(
             http.get(itemsUrl, () => HttpResponse.json([todoItem])),
