@@ -20,4 +20,18 @@
 
     flex-shrink: 0;
     margin-left: auto;
+
+    /* Opacity keeps the row's space and keeps the buttons reachable by keyboard. */
+    opacity: 0;
+}
+
+.item:hover .actions,
+.item:focus-within .actions {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .actions {
+        opacity: 1;
+    }
 }
