@@ -3,8 +3,9 @@
     align-items: center;
     justify-content: center;
 
-    width: 100vw;
-    height: 100vh;
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 30px 0;
 
     background-color: var(--olive-1);
 }
