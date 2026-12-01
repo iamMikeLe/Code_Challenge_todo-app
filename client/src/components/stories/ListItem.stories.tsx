@@ -23,3 +23,16 @@ export const Done: Story = {
         isDone: true,
     },
 };
+export const LongLabel: Story = {
+    args: {
+        ...ToDo.args,
+        label: "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Supercalifragilisticexpialidocious_Pneumonoultramicroscopicsilicovolcanoconiosis",
+    },
+    decorators: [
+        (Story) => (
+            <div style={{ width: 280 }}>
+                <Story />
+            </div>
+        ),
+    ],
+};
