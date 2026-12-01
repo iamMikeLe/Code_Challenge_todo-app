@@ -24,7 +24,7 @@ describe("deleting an item", () => {
         render(<App />);
 
         await screen.findByText("Buy milk");
-        await userEvent.click(screen.getAllByRole("button", { name: "Delete" })[0]);
+        await userEvent.click(screen.getAllByRole("button", { name: "Delete" })[1]);
 
         await waitFor(() => expect(screen.queryByText("Buy milk")).not.toBeInTheDocument());
         expect(deletedPath).toBe("/items/1");
@@ -32,16 +32,21 @@ describe("deleting an item", () => {
     });
 
     it("keeps the row and shows an error when the request fails", async () => {
+        let deletedPath = "";
         server.use(
             http.get(itemsUrl, () => HttpResponse.json(items)),
-            http.delete(`${itemsUrl}/1`, () => new HttpResponse(null, { status: 500 }))
+            http.delete(`${itemsUrl}/1`, ({ request }) => {
+                deletedPath = new URL(request.url).pathname;
+                return new HttpResponse(null, { status: 500 });
+            })
         );
         render(<App />);
 
         await screen.findByText("Buy milk");
-        await userEvent.click(screen.getAllByRole("button", { name: "Delete" })[0]);
+        await userEvent.click(screen.getAllByRole("button", { name: "Delete" })[1]);
 
         expect(await screen.findByRole("alert")).toHaveTextContent("Could not delete the item.");
+        expect(deletedPath).toBe("/items/1");
         expect(screen.getByText("Buy milk")).toBeInTheDocument();
     });
 });

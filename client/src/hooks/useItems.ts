@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { addItem, deleteItem, getItems, markItemDone, markItemTodo, updateItemLabel, type Item } from "../api/items";
+import { sortItems } from "../items/sortItems";
 
 export const useItems = () => {
-    const [items, setItems] = useState<Item[]>([]);
+    const [storedItems, setItems] = useState<Item[]>([]);
+    const items = sortItems(storedItems);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
