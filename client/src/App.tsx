@@ -4,11 +4,14 @@ import { List } from "./components/List";
 import { ListItem } from "./components/ListItem";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
+import { countItems } from "./items/countItems";
 import { useItems } from "./hooks/useItems";
 import "./global.css";
 
 export const App = () => {
     const { items, isLoading, error, add, editLabel, toggleDone, remove } = useItems();
+
+    const { todo, done } = countItems(items);
 
     return (
         <Container>
@@ -28,7 +31,7 @@ export const App = () => {
                         />
                     ))}
                 </List>
-                <Footer />
+                <Footer todoItems={todo} doneItems={done} />
             </Layout>
         </Container>
     );
