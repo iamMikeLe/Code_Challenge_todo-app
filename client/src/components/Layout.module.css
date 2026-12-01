@@ -13,3 +13,8 @@
     border-color: var(--olive-6);
     border-radius: 5px;
 }
+
+/* Pushes the footer to the bottom edge when the list is short. */
+.layout > footer {
+    margin-top: auto;
+}
