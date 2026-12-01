@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { addItem, getItems, updateItemLabel, type Item } from "../api/items";
+import { addItem, deleteItem, getItems, markItemDone, markItemTodo, updateItemLabel, type Item } from "../api/items";
 
 export const useItems = () => {
     const [items, setItems] = useState<Item[]>([]);
@@ -43,5 +43,29 @@ export const useItems = () => {
         }
     };
 
-    return { items, isLoading, error, add, editLabel };
+    const toggleDone = async (id: number, isDone: boolean) => {
+        const replaceItem = (replacement: (item: Item) => Item) =>
+            setItems((currentItems) => currentItems.map((item) => (item.id === id ? replacement(item) : item)));
+
+        replaceItem((item) => ({ ...item, isDone }));
+        try {
+            const updatedItem = await (isDone ? markItemDone(id) : markItemTodo(id));
+            replaceItem(() => updatedItem);
+            setError(null);
+        } catch {
+            replaceItem((item) => ({ ...item, isDone: !isDone }));
+        }
+    };
+
+    const remove = async (id: number) => {
+        try {
+            await deleteItem(id);
+            setItems((currentItems) => currentItems.filter((item) => item.id !== id));
+            setError(null);
+        } catch {
+            setError("Could not delete the item.");
+        }
+    };
+
+    return { items, isLoading, error, add, editLabel, toggleDone, remove };
 };
