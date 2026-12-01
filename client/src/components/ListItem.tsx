@@ -1,5 +1,5 @@
 import { Pencil1Icon, TrashIcon } from "@radix-ui/react-icons";
-import React, { useRef, useState } from "react";
+import React, { useId, useRef, useState } from "react";
 import styles from "./ListItem.module.css";
 import formStyles from "./form/Form.module.css";
 
@@ -19,6 +19,7 @@ export type LiteeItemProp = {
 export const ListItem = (props: LiteeItemProp) => {
     const { label, isDone, onItemLabelEdit, onItemDoneToggle } = props;
 
+    const checkboxId = useId();
     const [isEditing, setIsEditing] = useState(false);
     const editButtonReference = useRef<HTMLButtonElement>(null);
     useReturnFocus(isEditing, editButtonReference);
@@ -44,8 +45,10 @@ export const ListItem = (props: LiteeItemProp) => {
 
     return (
         <div className={styles.item}>
-            <Checkbox checked={isDone} onCheckedChange={onItemDoneToggle} />
-            <label className={styles.label}>{label}</label>
+            <Checkbox id={checkboxId} checked={isDone} onCheckedChange={onItemDoneToggle} />
+            <label className={styles.label} htmlFor={checkboxId}>
+                {label}
+            </label>
             <div className={styles.actions}>
                 <Button label="Delete">
                     <TrashIcon />

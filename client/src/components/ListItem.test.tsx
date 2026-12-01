@@ -14,6 +14,26 @@ const renderItem = () =>
         />
     );
 
+describe("ListItem checkbox", () => {
+    it("is named after the label and toggles when the label is clicked", async () => {
+        const onItemDoneToggle = vi.fn();
+        render(
+            <ListItem
+                label="Buy milk"
+                isDone={false}
+                onItemLabelEdit={vi.fn()}
+                onItemDoneToggle={onItemDoneToggle}
+                onItemDelete={vi.fn()}
+            />
+        );
+
+        expect(screen.getByRole("checkbox", { name: "Buy milk" })).toBeInTheDocument();
+        await userEvent.click(screen.getByText("Buy milk"));
+
+        expect(onItemDoneToggle).toHaveBeenCalledWith(true);
+    });
+});
+
 describe("ListItem focus", () => {
     it("returns focus to the edit button after cancelling the form", async () => {
         renderItem();
