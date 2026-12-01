@@ -1,9 +1,10 @@
 import { Pencil1Icon, TrashIcon } from "@radix-ui/react-icons";
-import React from "react";
+import React, { useState } from "react";
 import styles from "./ListItem.module.css";
 
 import { Button } from "./Button";
 import { Checkbox } from "./Checkbox";
+import { Form } from "./form";
 
 export type LiteeItemProp = {
     label: string;
@@ -14,7 +15,24 @@ export type LiteeItemProp = {
 };
 
 export const ListItem = (props: LiteeItemProp) => {
-    const { label, isDone, onItemLabelEdit, onItemDoneToggle, onItemDelete } = props;
+    const { label, isDone, onItemLabelEdit, onItemDoneToggle } = props;
+
+    const [isEditing, setIsEditing] = useState(false);
+
+    if (isEditing) {
+        return (
+            <div className={styles.item}>
+                <Form
+                    initialValue={label}
+                    onSubmit={(newLabel) => {
+                        onItemLabelEdit(newLabel);
+                        setIsEditing(false);
+                    }}
+                    onCancel={() => setIsEditing(false)}
+                />
+            </div>
+        );
+    }
 
     return (
         <div className={styles.item}>
@@ -24,7 +42,7 @@ export const ListItem = (props: LiteeItemProp) => {
                 <Button label="Delete">
                     <TrashIcon />
                 </Button>
-                <Button label="Edit" onClick={() => onItemDelete()}>
+                <Button label="Edit" onClick={() => setIsEditing(true)}>
                     <Pencil1Icon />
                 </Button>
             </div>
