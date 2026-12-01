@@ -22,7 +22,8 @@ You review one pull request. You never edit, commit, push or tick issue boxes.
    A missing test is must-fix; a filler test (snapshot, repeating the implementation, many tests for
    one path) is a suggestion to remove it.
 4. **Checklist**: read the PR's checklist against the diff. An item that is unticked, or `N/A`
-   without a reason, is a must-fix. So is a ticked item that the diff contradicts.
+   without a reason, is a must-fix, and so is an N/A item that lost its text (the format is
+   `[x] <item> - N/A: <reason>`). So is a ticked item that the diff contradicts.
 5. **Rules**: run the `review-rules` skill and follow it, one line per rule.
 6. **Findings**: numbered, each `must-fix` or `suggestion`, with `file:line`, what is wrong and what
    to do. Every `[FAIL]` rule and every `✗` is a must-fix.

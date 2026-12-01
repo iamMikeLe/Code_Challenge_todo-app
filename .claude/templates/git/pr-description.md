@@ -33,4 +33,4 @@ None. (Or: each code file over 300 lines and why it stays whole.)
 - <anything deliberately left out>
 ```
 
-Every checklist item is ticked; an item that doesn't apply is ticked as `[x] N/A: <reason>`.
+Every checklist item is ticked; an item that doesn't apply is ticked as `[x] <item> - N/A: <reason>`, keeping the item's text.
