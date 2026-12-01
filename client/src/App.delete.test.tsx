@@ -24,7 +24,7 @@ describe("deleting an item", () => {
         render(<App />);
 
         await screen.findByText("Buy milk");
-        await userEvent.click(screen.getAllByRole("button", { name: "Delete" })[0]);
+        await userEvent.click(screen.getAllByRole("button", { name: "Delete" })[1]);
 
         await waitFor(() => expect(screen.queryByText("Buy milk")).not.toBeInTheDocument());
         expect(deletedPath).toBe("/items/1");
@@ -39,7 +39,7 @@ describe("deleting an item", () => {
         render(<App />);
 
         await screen.findByText("Buy milk");
-        await userEvent.click(screen.getAllByRole("button", { name: "Delete" })[0]);
+        await userEvent.click(screen.getAllByRole("button", { name: "Delete" })[1]);
 
         expect(await screen.findByRole("alert")).toHaveTextContent("Could not delete the item.");
         expect(screen.getByText("Buy milk")).toBeInTheDocument();
