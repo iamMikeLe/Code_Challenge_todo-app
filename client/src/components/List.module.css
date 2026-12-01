@@ -1,6 +1,7 @@
 .list {
     display: flex;
     flex-direction: column;
+    flex-grow: 1; /* fills the layout so the footer stays at the bottom */
     gap: 8px;
 
     padding: 16px 0;
