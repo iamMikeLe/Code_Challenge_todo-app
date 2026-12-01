@@ -5,3 +5,19 @@
     gap: 4px;
     min-width: 0;
 }
+
+/* Wraps the form inside a list row: same 15px spacing as the row's own actions. */
+.row {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+}
+
+.row > .form {
+    gap: 15px;
+}
+
+/* The input's default width would widen the card on narrow screens; it grows to fill instead. */
+.row input {
+    width: 0;
+}

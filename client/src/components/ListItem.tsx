@@ -1,6 +1,7 @@
 import { Pencil1Icon, TrashIcon } from "@radix-ui/react-icons";
 import React, { useRef, useState } from "react";
 import styles from "./ListItem.module.css";
+import formStyles from "./form/Form.module.css";
 
 import { Button } from "./Button";
 import { Checkbox } from "./Checkbox";
@@ -25,16 +26,18 @@ export const ListItem = (props: LiteeItemProp) => {
     if (isEditing) {
         return (
             <div className={styles.item}>
-                <Form
-                    initialValue={label}
-                    onSubmit={(newLabel) => {
-                        const trimmedLabel = newLabel.trim();
-                        if (!trimmedLabel) return;
-                        onItemLabelEdit(trimmedLabel);
-                        setIsEditing(false);
-                    }}
-                    onCancel={() => setIsEditing(false)}
-                />
+                <div className={formStyles.row}>
+                    <Form
+                        initialValue={label}
+                        onSubmit={(newLabel) => {
+                            const trimmedLabel = newLabel.trim();
+                            if (!trimmedLabel) return;
+                            onItemLabelEdit(trimmedLabel);
+                            setIsEditing(false);
+                        }}
+                        onCancel={() => setIsEditing(false)}
+                    />
+                </div>
             </div>
         );
     }
