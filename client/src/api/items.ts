@@ -6,7 +6,7 @@ export type Item = {
     finishedAt?: number;
 };
 
-const apiUrl = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
+const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 export const getItems = async (): Promise<Item[]> => {
     const response = await fetch(`${apiUrl}/items`);
