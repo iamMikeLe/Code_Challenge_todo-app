@@ -8,12 +8,12 @@ import { useItems } from "./hooks/useItems";
 import "./global.css";
 
 export const App = () => {
-    const { items, isLoading, error } = useItems();
+    const { items, isLoading, error, add } = useItems();
 
     return (
         <Container>
             <Layout>
-                <Header onItemAdd={() => console.warn("unimplemented")}>To Do app</Header>
+                <Header onItemAdd={add}>To Do app</Header>
                 <List>
                     {isLoading && <p>Loading...</p>}
                     {error && <p role="alert">{error}</p>}
