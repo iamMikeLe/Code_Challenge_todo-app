@@ -16,6 +16,18 @@ export const getItems = async (): Promise<Item[]> => {
     return (await response.json()) as Item[];
 };
 
+export const updateItemLabel = async (id: number, label: string): Promise<Item> => {
+    const response = await fetch(`${apiUrl}/items/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ label }),
+    });
+    if (!response.ok) {
+        throw new Error(`Could not save the item (status ${response.status})`);
+    }
+    return (await response.json()) as Item;
+};
+
 export const addItem = async (label: string): Promise<Item> => {
     const response = await fetch(`${apiUrl}/items`, {
         method: "POST",

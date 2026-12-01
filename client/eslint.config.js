@@ -21,9 +21,9 @@ export default [
         rules: {
             "@typescript-eslint/no-explicit-any": "error",
             "no-unused-vars": "off",
-            "@typescript-eslint/no-unused-vars": ["warn", { ignoreRestSiblings: true }],
-            "no-debugger": "warn",
-            "no-console": ["warn", { allow: ["warn", "error"] }],
+            "@typescript-eslint/no-unused-vars": ["error", { ignoreRestSiblings: true }],
+            "no-debugger": "error",
+            "no-console": ["error", { allow: ["warn", "error"] }],
         },
     },
 ];
