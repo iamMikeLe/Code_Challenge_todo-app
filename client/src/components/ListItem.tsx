@@ -1,10 +1,11 @@
 import { Pencil1Icon, TrashIcon } from "@radix-ui/react-icons";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import styles from "./ListItem.module.css";
 
 import { Button } from "./Button";
 import { Checkbox } from "./Checkbox";
 import { Form } from "./form";
+import { useReturnFocus } from "./form/useReturnFocus";
 
 export type LiteeItemProp = {
     label: string;
@@ -18,10 +19,12 @@ export const ListItem = (props: LiteeItemProp) => {
     const { label, isDone, onItemLabelEdit, onItemDoneToggle } = props;
 
     const [isEditing, setIsEditing] = useState(false);
+    const itemReference = useRef<HTMLDivElement>(null);
+    useReturnFocus(isEditing, itemReference, "Edit");
 
     if (isEditing) {
         return (
-            <div className={styles.item}>
+            <div ref={itemReference} className={styles.item}>
                 <Form
                     initialValue={label}
                     onSubmit={(newLabel) => {
@@ -37,7 +40,7 @@ export const ListItem = (props: LiteeItemProp) => {
     }
 
     return (
-        <div className={styles.item}>
+        <div ref={itemReference} className={styles.item}>
             <Checkbox checked={isDone} onCheckedChange={onItemDoneToggle} />
             <label className={styles.label}>{label}</label>
             <div className={styles.actions}>
