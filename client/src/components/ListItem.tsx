@@ -25,7 +25,9 @@ export const ListItem = (props: LiteeItemProp) => {
                 <Form
                     initialValue={label}
                     onSubmit={(newLabel) => {
-                        onItemLabelEdit(newLabel);
+                        const trimmedLabel = newLabel.trim();
+                        if (!trimmedLabel) return;
+                        onItemLabelEdit(trimmedLabel);
                         setIsEditing(false);
                     }}
                     onCancel={() => setIsEditing(false)}

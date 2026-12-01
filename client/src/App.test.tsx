@@ -209,4 +209,44 @@ describe("editing an item", () => {
         expect(await screen.findByRole("alert")).toHaveTextContent("Could not save the item.");
         expect(screen.getByText("Buy milk")).toBeInTheDocument();
     });
+
+    it("sends no request for an empty label and keeps the form open", async () => {
+        let patchCount = 0;
+        server.use(
+            http.get(itemsUrl, () => HttpResponse.json([existingItem])),
+            http.patch(`${itemsUrl}/1`, () => {
+                patchCount += 1;
+                return new HttpResponse(null, { status: 500 });
+            })
+        );
+        render(<App />);
+
+        await userEvent.click(await screen.findByRole("button", { name: "Edit" }));
+        await userEvent.clear(screen.getByRole("textbox", { name: "Item label" }));
+        await userEvent.type(screen.getByRole("textbox", { name: "Item label" }), "   ");
+        await userEvent.click(screen.getByRole("button", { name: "Save" }));
+
+        expect(patchCount).toBe(0);
+        expect(screen.getByRole("textbox", { name: "Item label" })).toBeInTheDocument();
+    });
+
+    it("trims the label before sending it", async () => {
+        const bodies: unknown[] = [];
+        server.use(
+            http.get(itemsUrl, () => HttpResponse.json([existingItem])),
+            http.patch(`${itemsUrl}/1`, async ({ request }) => {
+                const body = (await request.json()) as { label: string };
+                bodies.push(body);
+                return HttpResponse.json({ ...existingItem, ...body });
+            })
+        );
+        render(<App />);
+
+        await userEvent.click(await screen.findByRole("button", { name: "Edit" }));
+        await userEvent.type(screen.getByRole("textbox", { name: "Item label" }), "  ");
+        await userEvent.click(screen.getByRole("button", { name: "Save" }));
+
+        expect(await screen.findByText("Buy milk")).toBeInTheDocument();
+        expect(bodies).toEqual([{ label: "Buy milk" }]);
+    });
 });
