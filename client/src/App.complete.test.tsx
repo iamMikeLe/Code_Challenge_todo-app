@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
@@ -38,6 +38,22 @@ describe("completing an item", () => {
         await userEvent.click(await screen.findByText("Buy milk"));
 
         expect(await screen.findByRole("checkbox", { name: "Buy milk", checked: true })).toBeInTheDocument();
+    });
+
+    it("clears an earlier error message after a successful tick", async () => {
+        server.use(
+            http.get(itemsUrl, () => HttpResponse.json([todoItem])),
+            http.delete(`${itemsUrl}/1`, () => new HttpResponse(null, { status: 500 })),
+            http.post(`${itemsUrl}/1/done`, () => HttpResponse.json(doneItem))
+        );
+        render(<App />);
+
+        await userEvent.click(await screen.findByRole("button", { name: "Delete" }));
+        expect(await screen.findByRole("alert")).toHaveTextContent("Could not delete the item.");
+        await userEvent.click(screen.getByRole("checkbox", { name: "Buy milk" }));
+
+        expect(await screen.findByRole("checkbox", { name: "Buy milk", checked: true })).toBeInTheDocument();
+        await waitFor(() => expect(screen.queryByRole("alert")).not.toBeInTheDocument());
     });
 
     it("patches isDone and finishedAt when an item is unticked", async () => {
