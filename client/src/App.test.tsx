@@ -140,9 +140,8 @@ describe("editing an item", () => {
         server.use(
             http.get(itemsUrl, () => HttpResponse.json([existingItem])),
             http.patch(`${itemsUrl}/1`, async ({ request }) => {
-                const body = (await request.json()) as { label: string };
-                bodies.push(body);
-                return HttpResponse.json({ ...existingItem, ...body });
+                bodies.push(await request.json());
+                return HttpResponse.json({ ...existingItem, label: "Buy oat milk" });
             })
         );
         render(<App />);
@@ -235,9 +234,8 @@ describe("editing an item", () => {
         server.use(
             http.get(itemsUrl, () => HttpResponse.json([existingItem])),
             http.patch(`${itemsUrl}/1`, async ({ request }) => {
-                const body = (await request.json()) as { label: string };
-                bodies.push(body);
-                return HttpResponse.json({ ...existingItem, ...body });
+                bodies.push(await request.json());
+                return HttpResponse.json(existingItem);
             })
         );
         render(<App />);
