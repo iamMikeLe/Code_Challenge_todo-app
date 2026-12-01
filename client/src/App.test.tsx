@@ -91,3 +91,43 @@ describe("adding an item", () => {
         expect(screen.queryByText("Walk the dog")).not.toBeInTheDocument();
     });
 });
+
+describe("adding an empty label", () => {
+    it("sends no request and keeps the form open", async () => {
+        let postCount = 0;
+        server.use(
+            http.get(itemsUrl, () => HttpResponse.json([])),
+            http.post(itemsUrl, () => {
+                postCount += 1;
+                return new HttpResponse(null, { status: 500 });
+            })
+        );
+        render(<App />);
+
+        await userEvent.click(await screen.findByRole("button", { name: "Add item" }));
+        await userEvent.type(screen.getByRole("textbox", { name: "Item label" }), "   ");
+        await userEvent.click(screen.getByRole("button", { name: "Save" }));
+
+        expect(postCount).toBe(0);
+        expect(screen.getByRole("textbox", { name: "Item label" })).toBeInTheDocument();
+    });
+
+    it("trims the label before sending it", async () => {
+        const bodies: unknown[] = [];
+        server.use(
+            http.get(itemsUrl, () => HttpResponse.json([])),
+            http.post(itemsUrl, async ({ request }) => {
+                bodies.push(await request.json());
+                return HttpResponse.json({ id: 1, label: "Buy milk", isDone: false, createdAt: 1 }, { status: 201 });
+            })
+        );
+        render(<App />);
+
+        await userEvent.click(await screen.findByRole("button", { name: "Add item" }));
+        await userEvent.type(screen.getByRole("textbox", { name: "Item label" }), "  Buy milk ");
+        await userEvent.click(screen.getByRole("button", { name: "Save" }));
+
+        expect(await screen.findByText("Buy milk")).toBeInTheDocument();
+        expect(bodies).toEqual([{ label: "Buy milk", isDone: false }]);
+    });
+});

@@ -21,7 +21,9 @@ export const Header = (props: HeaderProps) => {
                 <Form
                     initialValue=""
                     onSubmit={(label) => {
-                        onItemAdd(label);
+                        const trimmedLabel = label.trim();
+                        if (!trimmedLabel) return;
+                        onItemAdd(trimmedLabel);
                         setIsFormOpen(false);
                     }}
                     onCancel={() => setIsFormOpen(false)}
