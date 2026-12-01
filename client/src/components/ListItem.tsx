@@ -5,7 +5,7 @@ import styles from "./ListItem.module.css";
 import { Button } from "./Button";
 import { Checkbox } from "./Checkbox";
 import { Form } from "./form";
-import { useReturnFocus } from "./form/useReturnFocus";
+import { useReturnFocus } from "../hooks/useReturnFocus";
 
 export type LiteeItemProp = {
     label: string;
@@ -19,12 +19,12 @@ export const ListItem = (props: LiteeItemProp) => {
     const { label, isDone, onItemLabelEdit, onItemDoneToggle } = props;
 
     const [isEditing, setIsEditing] = useState(false);
-    const itemReference = useRef<HTMLDivElement>(null);
-    useReturnFocus(isEditing, itemReference, "Edit");
+    const editButtonReference = useRef<HTMLButtonElement>(null);
+    useReturnFocus(isEditing, editButtonReference);
 
     if (isEditing) {
         return (
-            <div ref={itemReference} className={styles.item}>
+            <div className={styles.item}>
                 <Form
                     initialValue={label}
                     onSubmit={(newLabel) => {
@@ -40,14 +40,14 @@ export const ListItem = (props: LiteeItemProp) => {
     }
 
     return (
-        <div ref={itemReference} className={styles.item}>
+        <div className={styles.item}>
             <Checkbox checked={isDone} onCheckedChange={onItemDoneToggle} />
             <label className={styles.label}>{label}</label>
             <div className={styles.actions}>
                 <Button label="Delete">
                     <TrashIcon />
                 </Button>
-                <Button label="Edit" onClick={() => setIsEditing(true)}>
+                <Button ref={editButtonReference} label="Edit" onClick={() => setIsEditing(true)}>
                     <Pencil1Icon />
                 </Button>
             </div>

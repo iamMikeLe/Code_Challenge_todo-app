@@ -4,7 +4,7 @@ import styles from "./Header.module.css";
 
 import { Button } from "./Button";
 import { Form } from "./form";
-import { useReturnFocus } from "./form/useReturnFocus";
+import { useReturnFocus } from "../hooks/useReturnFocus";
 
 type HeaderProps = {
     children: React.ReactNode;
@@ -14,11 +14,11 @@ type HeaderProps = {
 export const Header = (props: HeaderProps) => {
     const { children, onItemAdd } = props;
     const [isFormOpen, setIsFormOpen] = useState(false);
-    const headerReference = useRef<HTMLElement>(null);
-    useReturnFocus(isFormOpen, headerReference, "Add item");
+    const addButtonReference = useRef<HTMLButtonElement>(null);
+    useReturnFocus(isFormOpen, addButtonReference);
 
     return (
-        <header ref={headerReference} className={styles.header}>
+        <header className={styles.header}>
             <h1>{children}</h1>
             {isFormOpen ? (
                 <Form
@@ -32,7 +32,7 @@ export const Header = (props: HeaderProps) => {
                     onCancel={() => setIsFormOpen(false)}
                 />
             ) : (
-                <Button variant="primary" label="Add item" onClick={() => setIsFormOpen(true)}>
+                <Button ref={addButtonReference} variant="primary" label="Add item" onClick={() => setIsFormOpen(true)}>
                     <PlusIcon />
                 </Button>
             )}
