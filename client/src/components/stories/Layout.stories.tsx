@@ -1,6 +1,7 @@
 import { Meta, StoryObj } from "@storybook/react-vite";
 import { action } from "storybook/actions";
 
+import { Container } from "../Container";
 import { Footer } from "../Footer";
 import { Header } from "../Header";
 import { Layout } from "../Layout";
@@ -10,6 +11,14 @@ import { ListItem } from "../ListItem";
 const meta = {
     title: "Layout",
     component: Layout,
+    parameters: { layout: "fullscreen" },
+    decorators: [
+        (Story) => (
+            <Container>
+                <Story />
+            </Container>
+        ),
+    ],
 } satisfies Meta<typeof Layout>;
 export default meta;
 
