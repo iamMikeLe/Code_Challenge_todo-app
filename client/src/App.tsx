@@ -8,7 +8,7 @@ import { useItems } from "./hooks/useItems";
 import "./global.css";
 
 export const App = () => {
-    const { items, isLoading, error, add } = useItems();
+    const { items, isLoading, error, add, editLabel } = useItems();
 
     return (
         <Container>
@@ -22,7 +22,7 @@ export const App = () => {
                             key={item.id}
                             label={item.label}
                             isDone={item.isDone}
-                            onItemLabelEdit={() => console.warn("unimplemented")}
+                            onItemLabelEdit={(label) => editLabel(item.id, label)}
                             onItemDoneToggle={() => console.warn("unimplemented")}
                             onItemDelete={() => console.warn("unimplemented")}
                         />
