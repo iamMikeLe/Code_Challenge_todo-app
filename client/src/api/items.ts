@@ -3,7 +3,7 @@ export type Item = {
     label: string;
     isDone: boolean;
     createdAt: number;
-    finishedAt?: number;
+    finishedAt?: number | null;
 };
 
 const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:3000";
@@ -38,4 +38,31 @@ export const addItem = async (label: string): Promise<Item> => {
         throw new Error(`Could not add the item (status ${response.status})`);
     }
     return (await response.json()) as Item;
+};
+
+export const markItemDone = async (id: number): Promise<Item> => {
+    const response = await fetch(`${apiUrl}/items/${id}/done`, { method: "POST" });
+    if (!response.ok) {
+        throw new Error(`Could not mark the item as done (status ${response.status})`);
+    }
+    return (await response.json()) as Item;
+};
+
+export const markItemTodo = async (id: number): Promise<Item> => {
+    const response = await fetch(`${apiUrl}/items/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isDone: false, finishedAt: null }),
+    });
+    if (!response.ok) {
+        throw new Error(`Could not mark the item as to do (status ${response.status})`);
+    }
+    return (await response.json()) as Item;
+};
+
+export const deleteItem = async (id: number): Promise<void> => {
+    const response = await fetch(`${apiUrl}/items/${id}`, { method: "DELETE" });
+    if (!response.ok) {
+        throw new Error(`Could not delete the item (status ${response.status})`);
+    }
 };
