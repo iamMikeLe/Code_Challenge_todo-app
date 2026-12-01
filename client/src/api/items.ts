@@ -15,3 +15,15 @@ export const getItems = async (): Promise<Item[]> => {
     }
     return (await response.json()) as Item[];
 };
+
+export const addItem = async (label: string): Promise<Item> => {
+    const response = await fetch(`${apiUrl}/items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ label, isDone: false }),
+    });
+    if (!response.ok) {
+        throw new Error(`Could not add the item (status ${response.status})`);
+    }
+    return (await response.json()) as Item;
+};

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getItems, type Item } from "../api/items";
+import { addItem, getItems, type Item } from "../api/items";
 
 export const useItems = () => {
     const [items, setItems] = useState<Item[]>([]);
@@ -23,5 +23,15 @@ export const useItems = () => {
         };
     }, []);
 
-    return { items, isLoading, error };
+    const add = async (label: string) => {
+        try {
+            const newItem = await addItem(label);
+            setItems((currentItems) => [...currentItems, newItem]);
+            setError(null);
+        } catch {
+            setError("Could not add the item.");
+        }
+    };
+
+    return { items, isLoading, error, add };
 };
