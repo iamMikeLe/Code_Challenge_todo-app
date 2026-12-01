@@ -10,6 +10,18 @@ const middlewares = jsonServer.defaults();
 app.use(middlewares);
 
 app.use(jsonServer.bodyParser);
+
+// Registered before the createdAt middleware below, so it never touches this route.
+app.post("/items/:id/done", (req, res) => {
+    const item = router.db.get("items").find({ id: Number(req.params.id) });
+    if (!item.value()) {
+        res.status(404).json({});
+        return;
+    }
+    item.assign({ isDone: true, finishedAt: Date.now() }).write();
+    res.json(item.value());
+});
+
 app.use((req, res, next) => {
     if (req.method === "POST") {
         req.body.createdAt = Date.now();

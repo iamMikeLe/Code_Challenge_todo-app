@@ -32,3 +32,29 @@ describe("GET /items", () => {
         expect(response.body).toEqual(seededItems);
     });
 });
+
+describe("POST /items/:id/done", () => {
+    it("marks an item as done, records finishedAt and saves it", async () => {
+        const before = Date.now();
+
+        const response = await request(app).post("/items/1/done");
+
+        expect(response.status).toBe(200);
+        expect(response.body).toMatchObject({ id: 1, isDone: true });
+        expect(response.body.finishedAt).toBeGreaterThanOrEqual(before);
+        expect(response.body.finishedAt).toBeLessThanOrEqual(Date.now());
+        expect(response.body.createdAt).toBe(1666874850936);
+
+        const saved = JSON.parse(fs.readFileSync(process.env.DB_FILE, "utf8"));
+        expect(saved.items.find((item) => item.id === 1)).toEqual(response.body);
+    });
+
+    it("returns 404 for an unknown id and changes nothing", async () => {
+        const before = fs.readFileSync(process.env.DB_FILE, "utf8");
+
+        const response = await request(app).post("/items/9999/done");
+
+        expect(response.status).toBe(404);
+        expect(fs.readFileSync(process.env.DB_FILE, "utf8")).toBe(before);
+    });
+});
