@@ -6,7 +6,7 @@ This repository is my solution to a React/TypeScript to-do code challenge, built
 ## How to review this challenge
 
 1. **Run it:** the [Run it](#run-it) section below.
-2. **How I directed the AI**, where I corrected it and what I checked myself: [docs/ai-workflow.md](docs/ai-workflow.md).
+2. **How I directed the AI**, where I corrected it and what I checked myself: [docs/ai-workflow.md](docs/ai-workflow.md), with [diagrams of the workflow template](https://claude.ai/artifact/5KpaA1B957JdkhiM3x4EBw) this repo was set up from.
 3. **The plan**, estimates and the notes for each wave: the pinned [Delivery plan issue #29](https://github.com/iamMikeLe/Code_Challenge_todo-app/issues/29).
 4. **The work itself:** the [closed issues](https://github.com/iamMikeLe/Code_Challenge_todo-app/issues?q=is%3Aissue%20is%3Aclosed) and [merged PRs](https://github.com/iamMikeLe/Code_Challenge_todo-app/pulls?q=is%3Apr%20is%3Amerged). "Direction" comments on the PRs show the instructions I gave the AI.
 5. **Design choices and what's not done:** the [Key decisions](#key-decisions), [Known limitations](#known-limitations) and [Possible improvements](#possible-improvements) sections below.

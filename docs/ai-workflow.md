@@ -2,6 +2,8 @@
 
 The app was built with Claude Code. I directed it: I wrote the rules, approved every plan, reviewed every PR and did every merge. The AI wrote issues, code, tests and first reviews.
 
+Diagrams of both workflows, step by step, from the workflow template this repo was set up from: [Claude Workflows](https://claude.ai/artifact/5KpaA1B957JdkhiM3x4EBw).
+
 ## From task list to merged PR
 
 1. **Setup.** `/setup-claude` filled in `CLAUDE.md`, the review rules, agents, commands and the git templates ([PR #1](https://github.com/iamMikeLe/Code_Challenge_todo-app/pull/1)).
