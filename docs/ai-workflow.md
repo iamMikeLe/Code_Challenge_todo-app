@@ -8,6 +8,13 @@ The app was built with Claude Code. I directed it: I wrote the rules, approved e
 2. **Backlog.** `/backlog` turned the task list into GitHub issues, each with acceptance criteria, tests and an estimate, and added cleanup issues and a bug triage. It stops for approval before creating anything.
 3. **Waves.** `/plan-waves` grouped the issues into waves that can run in parallel without touching the same files, pinned the plan as an issue and created one milestone per wave. It also stops for approval.
 4. **Delivery.** `/deliver` runs a wave: one `wave-implementer` per issue, each in its own worktree. It writes the failing tests first, then the smallest code that passes, runs the check and opens a draft PR. A `wave-reviewer` then checks the PR against the issue and the `review-rules` skill, at most 2 rounds.
+
+   ![Claude Code with the worktrees panel on the left and /deliver 2 starting six wave-implementer agents](images/wave-2-start.png)
+   *Wave 2 starting: /deliver launches six implementers in parallel, each in its own git worktree (left).*
+
+   ![Claude Code showing the Wave 2 summary table of six reviewed PRs, what came up and the open decisions](images/wave-2-ready.png)
+   *Wave 2 ready: every PR reviewed, with the summary table, what came up, and the decisions left to me.*
+
 5. **Single tasks.** `/work-on` takes one task: the `architect` plans structural changes, the `implementer` builds, the `task-reviewer` reviews, at most 3 rounds. Commits and pushes wait for my reply.
 6. **Direction comments.** A "Direction" comment on a PR is an instruction I gave the implementer, posted word for word.
 7. **Human review and merge.** I read every PR, ask for changes and merge. Nothing is pushed to `main` or `develop` directly.
