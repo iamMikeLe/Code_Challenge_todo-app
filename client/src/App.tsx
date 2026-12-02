@@ -29,7 +29,7 @@ export const App = () => {
                 <List>
                     {isLoading && <p>Loading...</p>}
                     {error && <p role="alert">{error}</p>}
-                    <div ref={rowsContainer} className={styles.rows}>
+                    <div ref={rowsContainer} className={styles.rows} role="list">
                         {items.map((item) => (
                             <ListItem
                                 key={item.id}
