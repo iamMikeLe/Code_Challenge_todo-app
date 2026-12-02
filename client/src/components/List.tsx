@@ -6,5 +6,9 @@ type ListProps = {
 
 export const List = (props: ListProps) => {
     const { children } = props;
-    return <div className={styles.list}>{children}</div>;
+    return (
+        <div className={styles.list} role="list">
+            {children}
+        </div>
+    );
 };
