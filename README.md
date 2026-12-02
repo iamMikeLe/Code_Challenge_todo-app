@@ -1,8 +1,22 @@
+This repository is my solution to a React/TypeScript to-do code challenge, built with Claude Code under my direction.
+
+- **`main`** holds the original challenge: the assignment README and the starting code, unchanged ([view `main`](https://github.com/iamMikeLe/todo-app/tree/main)).
+- **`develop`** (the default branch) holds the finished solution.
+
+## How to review this challenge
+
+1. **Run it:** the [Run it](#run-it) section below.
+2. **How I directed the AI**, where I corrected it and what I checked myself: [docs/ai-workflow.md](docs/ai-workflow.md).
+3. **The plan**, estimates and the notes for each wave: the pinned [Delivery plan issue #29](https://github.com/iamMikeLe/todo-app/issues/29).
+4. **The work itself:** the [closed issues](https://github.com/iamMikeLe/todo-app/issues?q=is%3Aissue%20is%3Aclosed) and [merged PRs](https://github.com/iamMikeLe/todo-app/pulls?q=is%3Apr%20is%3Amerged). "Direction" comments on the PRs show the instructions I gave the AI.
+5. **Design choices and what's not done:** the [Key decisions](#key-decisions), [Known limitations](#known-limitations) and [Possible improvements](#possible-improvements) sections below.
+6. **Time:** about 6 h of work against an 8 h estimate; the table is in [docs/ai-workflow.md](docs/ai-workflow.md#time-spent).
+
 # To-do app
 
 A to-do list. You can add items, tick them as done, edit their label and delete them. Open items are listed first, newest on top, and the footer counts the open and done items. Everything is saved on a small API server, so the list survives a reload.
 
-How the work was done with AI, from task list to merged PR, is in [docs/ai-workflow.md](docs/ai-workflow.md). The original assignment text is kept in git history.
+How the work was done with AI, from task list to merged PR, is in [docs/ai-workflow.md](docs/ai-workflow.md).
 
 ## Run it
 
