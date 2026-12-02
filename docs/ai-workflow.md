@@ -9,13 +9,18 @@ The app was built with Claude Code. I directed it: I wrote the rules, approved e
 3. **Waves.** `/plan-waves` grouped the issues into waves that can run in parallel without touching the same files, pinned the plan as an issue and created one milestone per wave. It also stops for approval.
 4. **Delivery.** `/deliver` runs a wave: one `wave-implementer` per issue, each in its own worktree. It writes the failing tests first, then the smallest code that passes, runs the check and opens a draft PR. A `wave-reviewer` then checks the PR against the issue and the `review-rules` skill, at most 2 rounds.
 5. **Single tasks.** `/work-on` takes one task: the `architect` plans structural changes, the `implementer` builds, the `task-reviewer` reviews, at most 3 rounds. Commits and pushes wait for my reply.
-6. **Human review and merge.** I read every PR, ask for changes and merge. Nothing is pushed to `main` or `develop` directly.
+6. **Direction comments.** A "Direction" comment on a PR is an instruction I gave the implementer, posted word for word.
+7. **Human review and merge.** I read every PR, ask for changes and merge. Nothing is pushed to `main` or `develop` directly.
 
 ## Agents and checks
 
 - Agents: `architect` (plans), `implementer` and `wave-implementer` (build), `task-reviewer` and `wave-reviewer` (review). Commands: `/backlog`, `/plan-waves`, `/deliver`, `/work-on`, `/check`, `/review`, `/reload`.
 - `pnpm check` is the quality gate: type check, lint, format check, client and server tests. It must pass before a PR. CI runs it on every PR, and runs the Playwright test (`pnpm e2e`) as a second job.
 - Every commit and PR carries its task ID, and every PR uses the same description template with a checklist.
+
+## What I checked myself
+
+The reviewer agents and CI check correctness against the issue and the rules. I checked what they can't: how it looks and feels in the browser and Storybook (alignment, hover, long labels, error states with the server stopped), and I read each PR for scope and design.
 
 ## Time spent
 
@@ -54,3 +59,5 @@ That is about 5 h 57 min (356.5 min) of active time, with breaks removed.
 ### Waves
 - CHORE-CHECK (PR [#30](https://github.com/iamMikeLe/todo-app/pull/30)): the PR title had no task ID, so the squash commit on develop wouldn't have one (README asks for IDs in commits); told the agent to retitle it and remove the now-unused @storybook/react in the same PR.
 - The Direction comments (Tells) on the PRs show the other corrections made during the waves: F9 ([#36](https://github.com/iamMikeLe/todo-app/pull/36)), PROC ([#45](https://github.com/iamMikeLe/todo-app/pull/45)), B2 ([#48](https://github.com/iamMikeLe/todo-app/pull/48), rule moved to Layout), F4 ([#49](https://github.com/iamMikeLe/todo-app/pull/49), edit form alignment), and the follow-up triages (CHORE-CONFIG [#37](https://github.com/iamMikeLe/todo-app/issues/37), A11Y [#52](https://github.com/iamMikeLe/todo-app/issues/52)).
+- CHORE-TESTS (PR [#32](https://github.com/iamMikeLe/todo-app/pull/32)): asked for a configurable PORT so parallel agents' dev servers don't collide.
+- Wave 6: revisited F5's silent rollback and added FIX-3 ([#56](https://github.com/iamMikeLe/todo-app/issues/56)) so every failed action shows a message; cut E2E ([#27](https://github.com/iamMikeLe/todo-app/issues/27)) to one happy path on temporary data and free ports, and made DOC wait for it; turned two E2E review suggestions into FIX-4 ([#60](https://github.com/iamMikeLe/todo-app/issues/60)) (pnpm check covers e2e/, rows found by role); kept long labels wrapping and listed truncation as a possible improvement.
