@@ -40,7 +40,7 @@ The first `pnpm e2e` run needs the browser: `pnpm exec playwright install chromi
 - Server tests (Vitest, supertest) run the API in-process on a temporary copy of `db.json`, never the real file.
 - The end-to-end smoke test (`pnpm e2e`, Playwright) runs one happy path in a real browser: add, tick, edit and delete an item. It starts its own server and client on free ports with a temporary copy of the data, and also runs in CI.
 - Stories are visual only. Hover and focus styling is checked by eye in Storybook, because jsdom does not apply CSS.
-- `pnpm check` runs, in order: the client type check, the type check of its config files, ESLint, the Prettier check, then the client and server tests. It also type-checks and lints `playwright.config.ts` and `e2e/` (FIX-4 [#60](https://github.com/iamMikeLe/todo-app/issues/60)). It does not run `pnpm e2e`; CI does.
+- `pnpm check` runs, in order: the client type check, the type check of the client's config files, the E2E check (type check, ESLint and Prettier check of `playwright.config.ts` and `e2e/`, FIX-4 [#60](https://github.com/iamMikeLe/todo-app/issues/60)), then the client ESLint, the client Prettier check, and the client and server tests. It does not run `pnpm e2e`; CI does.
 - A failed tick or untick shows "Could not update the item." (FIX-3).
 
 ## Structure

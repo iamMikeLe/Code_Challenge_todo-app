@@ -28,8 +28,9 @@ The app was built with Claude Code. I directed it: I wrote the rules, approved e
 | Wave 3: edit item, hover actions, add button, footer position | 44 | 55 min |
 | Wave 4: complete and delete, long lists | 27 | 55 min |
 | Wave 5: sort and count, focus, Layout stories | 33 | 45 min + 20 min |
+| Wave 6: toggle error, hover story, E2E test, E2E check, docs | 57 | 1 h 15 min |
 
-That is about 5 hours up to Wave 5, as active time with breaks removed. Wave 6 (docs, the toggle error, the E2E test, the hover story) was still running when this was written.
+That is about 5 h 57 min (356.5 min) of active time, with breaks removed.
 
 ## Where I corrected the AI
 
