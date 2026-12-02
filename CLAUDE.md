@@ -13,7 +13,11 @@ The task list and restrictions are in `README.md`.
 - `pnpm -C client exec tsc --noEmit`, `pnpm -C client exec tsc --noEmit -p tsconfig.node.json` (config files), `pnpm -C client exec eslint "src/**/*.ts*"`,
   `pnpm -C client exec prettier --check "src/**/*.ts*"` - the individual checks (the `lint` and
   `format` scripts change files; these don't)
-- `pnpm check` - all of the above in order; must pass before a PR (the `/check` command runs it).
+- `pnpm check:e2e` - type-checks (root `tsconfig.json`), lints (root `eslint.config.mjs`, the client rules) and
+  prettier-checks `playwright.config.ts` and `e2e/`
+- `pnpm check` - all of the above in order (`check:e2e` runs after the client type checks); must pass before a PR
+  (the `/check` command runs it).
+- `pnpm e2e` - runs the Playwright smoke test; not part of `pnpm check`
 
 ## Structure
 
