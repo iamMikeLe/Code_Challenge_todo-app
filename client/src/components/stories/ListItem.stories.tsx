@@ -36,3 +36,12 @@ export const LongLabel: Story = {
         ),
     ],
 };
+// Forces :hover with the pseudo-states addon, so the actions show without hovering by hand.
+export const Hovered: Story = {
+    args: {
+        ...ToDo.args,
+    },
+    parameters: {
+        pseudo: { hover: true },
+    },
+};
