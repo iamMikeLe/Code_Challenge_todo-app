@@ -6,9 +6,11 @@
     "packageManager": "pnpm@10.12.1",
     "scripts": {
         "e2e": "playwright test",
-        "check": "pnpm -C client exec tsc --noEmit && pnpm -C client exec tsc --noEmit -p tsconfig.node.json && pnpm -C client exec eslint \"src/**/*.ts*\" && pnpm -C client exec prettier --check \"src/**/*.ts*\" && pnpm -C client test && pnpm -C server test"
+        "check:e2e": "pnpm -C client exec tsc --noEmit -p ../tsconfig.json && client/node_modules/.bin/eslint -c eslint.config.mjs e2e playwright.config.ts && pnpm -C client exec prettier --check \"../e2e/**/*.ts\" ../playwright.config.ts",
+        "check": "pnpm -C client exec tsc --noEmit && pnpm -C client exec tsc --noEmit -p tsconfig.node.json && pnpm check:e2e && pnpm -C client exec eslint \"src/**/*.ts*\" && pnpm -C client exec prettier --check \"src/**/*.ts*\" && pnpm -C client test && pnpm -C server test"
     },
     "devDependencies": {
-        "@playwright/test": "^1.65.2"
+        "@playwright/test": "^1.65.2",
+        "@types/node": "^24.0.7"
     }
 }

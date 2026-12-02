@@ -1,0 +1,16 @@
+{
+    "compilerOptions": {
+        "target": "ESNext",
+        "lib": ["ESNext"],
+        "types": ["node"],
+        "strict": true,
+        "skipLibCheck": true,
+        "module": "CommonJS",
+        "moduleResolution": "Node10",
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "isolatedModules": true,
+        "noEmit": true
+    },
+    "include": ["playwright.config.ts", "e2e"]
+}

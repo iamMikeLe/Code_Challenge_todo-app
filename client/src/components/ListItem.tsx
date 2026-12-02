@@ -26,7 +26,7 @@ export const ListItem = (props: LiteeItemProp) => {
 
     if (isEditing) {
         return (
-            <div className={styles.item}>
+            <div className={styles.item} role="listitem">
                 <div className={formStyles.row}>
                     <Form
                         initialValue={label}
@@ -44,7 +44,7 @@ export const ListItem = (props: LiteeItemProp) => {
     }
 
     return (
-        <div className={styles.item}>
+        <div className={styles.item} role="listitem">
             <Checkbox id={checkboxId} checked={isDone} onCheckedChange={onItemDoneToggle} />
             <label className={styles.label} htmlFor={checkboxId}>
                 {label}
