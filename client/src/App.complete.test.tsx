@@ -61,7 +61,7 @@ describe("completing an item", () => {
         expect(bodies).toEqual([{ isDone: false, finishedAt: null }]);
     });
 
-    it("returns the checkbox to unchecked without a message when the request fails", async () => {
+    it("returns the checkbox to unchecked and shows a message when ticking fails", async () => {
         server.use(
             http.get(itemsUrl, () => HttpResponse.json([todoItem])),
             http.post(`${itemsUrl}/1/done`, () => new HttpResponse(null, { status: 500 }))
@@ -71,10 +71,10 @@ describe("completing an item", () => {
         await userEvent.click(await screen.findByRole("checkbox", { name: "Buy milk" }));
 
         expect(await screen.findByRole("checkbox", { name: "Buy milk", checked: false })).toBeInTheDocument();
-        expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+        expect(screen.getByRole("alert")).toHaveTextContent("Could not update the item.");
     });
 
-    it("returns the checkbox to checked when unticking fails", async () => {
+    it("returns the checkbox to checked and shows a message when unticking fails", async () => {
         server.use(
             http.get(itemsUrl, () => HttpResponse.json([doneItem])),
             http.patch(`${itemsUrl}/1`, () => new HttpResponse(null, { status: 500 }))
@@ -84,6 +84,6 @@ describe("completing an item", () => {
         await userEvent.click(await screen.findByRole("checkbox", { name: "Buy milk" }));
 
         expect(await screen.findByRole("checkbox", { name: "Buy milk", checked: true })).toBeInTheDocument();
-        expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+        expect(screen.getByRole("alert")).toHaveTextContent("Could not update the item.");
     });
 });
