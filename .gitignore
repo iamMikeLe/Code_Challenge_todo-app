@@ -29,3 +29,7 @@ client/storybook-static
 .claude/worktrees/
 .claude/settings.local.json
 *.tsbuildinfo
+
+# Playwright
+test-results/
+playwright-report/
