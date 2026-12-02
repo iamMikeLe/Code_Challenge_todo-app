@@ -1,118 +1,86 @@
-# Datamole's React / TypeScript Assignment
+# To-do app
 
-Please, read following instructions and let us know if anything is not clear.
+A to-do list. You can add items, tick them as done, edit their label and delete them. Open items are listed first, newest on top, and the footer counts the open and done items. Everything is saved on a small API server, so the list survives a reload.
 
-## 📋 General Rules and Requirements
+How the work was done with AI, from task list to merged PR, is in [docs/ai-workflow.md](docs/ai-workflow.md). The original assignment text is kept in git history.
 
-- Utilize any npm package you deem suitable.
-- In case of uncertainty about our expectations, please ask.
-- If unable to resolve an issue promptly, provide a brief explanation (e.g., missing knowledge, time constraints) and proceed.
-- Adhere to all familiar code quality principles.
-- Limit time spent on our assignment to a maximum of 6 hours. If necessary, prioritize tasks.
-- Submit your work via a git repository link (e.g., GitHub).
-    - Include the time spent on the assignment in your submission.
-- Document key solutions and decisions. Briefly explain your approach and reasoning in complex areas.
+## Run it
 
-### 🚫 Restrictions
+You need Node.js and [pnpm](https://pnpm.io). All commands run from the repository root.
 
-- Do not modify the API (props) of the provided components.
-- Do not use any component library (Material UI for example).
-- Do not use Tailwind CSS.
+```shell
+pnpm install
+```
 
-### ⏰ Time Estimation
+| What | Command |
+|---|---|
+| API server (port 3000) | `pnpm -C server dev` |
+| App (port 5173) | `pnpm -C client dev` |
+| Storybook (port 6006) | `pnpm -C client dev:storybook` |
+| All checks | `pnpm check` |
+| Client tests | `pnpm -C client test` |
+| Server tests | `pnpm -C server test` |
+| End-to-end test | `pnpm e2e` |
 
-- Start by thoroughly reading the assignment and reviewing the provided code to ensure you fully grasp the requirements.
-- Estimate the time needed to complete the assignment.
-- Email us your estimated completion time along with a realistic deadline, considering your existing commitments (e.g., work obligations, family responsibilities, vacations, or public holidays).
+The server writes to `server/db.json`. To try the app without changing it, use a temporary copy and another port:
 
-## 🤖 Agentic Development
+```shell
+cp server/db.json /tmp/todo-app-db.json
+PORT=3001 DB_FILE=/tmp/todo-app-db.json pnpm -C server dev
+VITE_API_URL=http://localhost:3001 pnpm -C client dev
+```
 
-We work heavily with agentic development. We expect you to use it on this assignment.
+The server reads `PORT` (default 3000) and `DB_FILE` (default `server/db.json`). The client reads `VITE_API_URL` (default `http://localhost:3000`), the address of the API.
 
-Use whatever agentic development practices and tools you already use or want to try. There is no required approach. We are not measuring how much AI you use, but how you direct it.
+The first `pnpm e2e` run needs the browser: `pnpm exec playwright install chromium`.
 
-Document your approach, tooling, and process, and submit it together with the code. How you capture and present this is up to you.
+## Tests
 
-We will discuss your process with you during the technical interview.
+- Unit and integration tests (Vitest, jsdom, Testing Library, MSW) sit next to the files they test. Pure logic such as sorting and counting has unit tests; the app, hooks and components are tested through roles, labels and text, with the network mocked by MSW.
+- Server tests (Vitest, supertest) run the API in-process on a temporary copy of `db.json`, never the real file.
+- The end-to-end smoke test (`pnpm e2e`, Playwright) runs one happy path in a real browser: add, tick, edit and delete an item. It starts its own server and client on free ports with a temporary copy of the data, and also runs in CI.
+- Stories are visual only. Hover and focus styling is checked by eye in Storybook, because jsdom does not apply CSS.
+- `pnpm check` runs, in order: the client type check, the type check of the client's config files, the E2E check (type check, ESLint and Prettier check of `playwright.config.ts` and `e2e/`, FIX-4 [#60](https://github.com/iamMikeLe/todo-app/issues/60)), then the client ESLint, the client Prettier check, and the client and server tests. It does not run `pnpm e2e`; CI does.
+- A failed tick or untick shows "Could not update the item." (FIX-3).
 
-## 📝 Assignment Tasks
+## Structure
 
-Complete all the tasks below.
+```text
+client/
+  src/api/items.ts         the only code that calls the server; owns the Item type
+  src/hooks/useItems.ts    loads and changes the items, keeps the state and errors
+  src/items/               sortItems and countItems, pure functions with tests
+  src/components/          components, each with a .module.css next to it
+  src/components/form/     Form and Input
+  src/components/stories/  Storybook stories
+  src/App.tsx              connects the hook to the components
+server/
+  server.js                json-server with the "done" endpoint and createdAt
+  db.json                  the data
+e2e/                       Playwright test
+docs/ai-workflow.md        how the work moved from tasks to merged PRs
+```
 
-### Client Application
+## Key decisions
 
-More information about the client are in the `client/README.md`. Make sure you read them.
+- **API module and data hook.** `api/items.ts` holds every server call and the `Item` type; `useItems` is the code that uses it. Components never fetch, so they stay easy to test and to show in Storybook. The only cast of a server response lives in that module.
+- **`sortItems` and `countItems` are pure functions.** Open items first, then newest first; counts of open and done items. Separate files with unit tests, not logic inside the hook.
+- **Show/hide state sits inside `Header` and `ListItem`.** Their props can't change, so the add button/form and the edit button/form switch inside those components.
+- **While editing, the form replaces the whole row**, so the input gets the full width. The task only says the edit button toggles with the form, so keeping the checkbox visible was the other option.
+- **`isDone` marks an item as done (S1).** `POST /items/:id/done` sets `isDone` to `true` and `finishedAt` to the current time; unticking sets `isDone` back to `false` and clears `finishedAt`. This is pending the client's answer.
+- **Ticking is optimistic.** The checkbox changes at once; a failed request rolls it back and shows "Could not update the item.". It first rolled back silently (F5); FIX-3 added the message so every failed action tells the user.
+- **The API base URL is a setting** (`VITE_API_URL`), so the app, the E2E test and parallel dev servers can point at any server.
+- **Tests use temporary data.** The server reads `DB_FILE`, so tests and dev servers work on a copy and never change `server/db.json`.
 
-Using the provided UI components, implement the following modifications, bugfixes or new features (you can decide in what order):
+## Known limitations
 
-#### Bugs
+- Two quick toggles of the same item send overlapping requests, so a failed request can roll the checkbox back over a newer toggle.
+- After a failed add or edit the form has already closed, so the typed text is lost (the error shows and the list is unchanged).
+- A successful add clears an earlier load error, so after a failed load the list can look complete while showing only the new item.
+- On a touchscreen laptop that also has a mouse, the row actions stay hidden until hover, so a tap can press a button that isn't visible.
+- If another row is being edited when a row is deleted, focus doesn't move to a neighbouring row.
+- The E2E run's temporary data folder is left behind when a server fails to start or when Playwright only lists the tests (`--list`), because the teardown doesn't run then; a failed test still cleans up.
 
-- [ ] **B1**: `List` content
-    - Fix the content alignment of the non-empty `List` component.
-- [ ] **B2**: `Footer` alignment
-    - Fix the `Layout` component so the `Footer` is always attached to the bottom of the `Layout`.
+## Possible improvements
 
-_Fix all other bugs and visual imperfections you find._
-
-#### Features
-
-- [ ] **F1**: Default values in `Footer`
-    - Modify the counters in `Footer` to show 0 when no value(s) are passed.
-- [ ] **F2**: Load todo items
-    - After opening the application, todo items should be loaded from the server
-    - The todo items should be displayed in the `List` component.
-- [ ] **F3**: Add a todo item
-    - Implement logic, which toggles visibility between the "add" button in the `Header` and a `Form` component.
-    - Entering a value inside the `Form` component and submitting it should create a new todo item.
-    - Data should be persisted on the server via an API call.
-- [ ] **F4**: Edit a todo item's label
-    - Implement logic, which toggles visibility between the "edit" button in the `ListItem` and a `Form` component.
-    - Entering a value inside the `Form` component and submitting it should edit the existing todo item.
-    - Changes to the data should be persisted on the server via an API call.
-- [ ] **F5**: Complete a todo item
-    - After clicking on the checkbox in the `ListItem`, the todo item should toggle between "done" and "todo" states.
-    - Changes to the data should be persisted on the server via an API call.
-- [ ] **F6**: Delete a todo item
-    - After clicking the "delete" button in the `ListItem`, the todo item should be deleted.
-    - Changes to the data should be persisted on the server via an API call.
-- [ ] **F7**: Sort the todo items
-    - Sort the list of the todo items:
-        - "todo" items (not "done") should be displayed first,
-        - after that, items should be sorted by their creation date, descending.
-- [ ] **F8**: Count the todo items
-    - Show a number of the "todo"/"done" items in the `Footer`.
-- [ ] **F9**: `Button` component
-    - Create a `Button` component and use it instead of HTML `button` elements.
-
-#### Styling
-
-- [ ] **UI1**: `Header` "add" button alignment
-    - The "add" button should be aligned to the right in the `Header` component.
-- [ ] **UI2**: `ListItem` actions alignment
-    - Action buttons in the `ListItem` component should be aligned to the right.
-- [ ] **UI3**: `ListItem` actions visibility
-    - Action buttons in the `ListItem` component should be visible only when hovering over the `ListItem`.
-
-#### Stories (optional tasks)
-
-- [ ] **SB1**: Add a story/stories for the `Layout` component.
-- [ ] **SB2**: Add stories showing available `Button` variants.
-- [ ] **SB3**: Add a story showcasing the `ListItem` actions visibility change on hover (implemented in _"UI3"_).
-
-### Server
-
-- [ ] **S1**: Implement a custom endpoint for marking single todo item as "done". Calling this endpoint sets the `done` field to `true` and the `finishedAt` field to current time. Use this new endpoint in the client.
-
-## Additional Comments
-
-- Feel free to do any visual modifications that - in your opinion - improve the design of the application.
-- Feel free to install and use any public package you may need.
-
-### GitHub
-
-- Do your best to use atomic commits.
-- In each commit that solves (fully or partly) one of the tasks above, add the task's id into the commit message. For example: _"B1: fix typo in ..."_.
-
-### Storybook
-
-- We use the Storybook's format CSF3, but you can use the older version of the CSF format if you are more familiar with it.
+- Long labels currently wrap onto several lines. A later version could truncate them and show the full label on hover or focus, with a touch-friendly alternative.
