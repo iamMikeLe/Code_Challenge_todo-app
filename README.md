@@ -1,14 +1,14 @@
 This repository is my solution to a React/TypeScript to-do code challenge, built with Claude Code under my direction.
 
-- **`main`** holds the original challenge: the assignment README and the starting code, unchanged ([view `main`](https://github.com/iamMikeLe/todo-app/tree/main)).
+- **`main`** holds the original challenge: the assignment README and the starting code, unchanged ([view `main`](https://github.com/iamMikeLe/Code_Challenge_todo-app/tree/main)).
 - **`develop`** (the default branch) holds the finished solution.
 
 ## How to review this challenge
 
 1. **Run it:** the [Run it](#run-it) section below.
 2. **How I directed the AI**, where I corrected it and what I checked myself: [docs/ai-workflow.md](docs/ai-workflow.md).
-3. **The plan**, estimates and the notes for each wave: the pinned [Delivery plan issue #29](https://github.com/iamMikeLe/todo-app/issues/29).
-4. **The work itself:** the [closed issues](https://github.com/iamMikeLe/todo-app/issues?q=is%3Aissue%20is%3Aclosed) and [merged PRs](https://github.com/iamMikeLe/todo-app/pulls?q=is%3Apr%20is%3Amerged). "Direction" comments on the PRs show the instructions I gave the AI.
+3. **The plan**, estimates and the notes for each wave: the pinned [Delivery plan issue #29](https://github.com/iamMikeLe/Code_Challenge_todo-app/issues/29).
+4. **The work itself:** the [closed issues](https://github.com/iamMikeLe/Code_Challenge_todo-app/issues?q=is%3Aissue%20is%3Aclosed) and [merged PRs](https://github.com/iamMikeLe/Code_Challenge_todo-app/pulls?q=is%3Apr%20is%3Amerged). "Direction" comments on the PRs show the instructions I gave the AI.
 5. **Design choices and what's not done:** the [Key decisions](#key-decisions), [Known limitations](#known-limitations) and [Possible improvements](#possible-improvements) sections below.
 6. **Time:** about 6 h of work against an 8 h estimate; the table is in [docs/ai-workflow.md](docs/ai-workflow.md#time-spent).
 
@@ -54,7 +54,7 @@ The first `pnpm e2e` run needs the browser: `pnpm exec playwright install chromi
 - Server tests (Vitest, supertest) run the API in-process on a temporary copy of `db.json`, never the real file.
 - The end-to-end smoke test (`pnpm e2e`, Playwright) runs one happy path in a real browser: add, tick, edit and delete an item. It starts its own server and client on free ports with a temporary copy of the data, and also runs in CI.
 - Stories are visual only. Hover and focus styling is checked by eye in Storybook, because jsdom does not apply CSS.
-- `pnpm check` runs, in order: the client type check, the type check of the client's config files, the E2E check (type check, ESLint and Prettier check of `playwright.config.ts` and `e2e/`, FIX-4 [#60](https://github.com/iamMikeLe/todo-app/issues/60)), then the client ESLint, the client Prettier check, and the client and server tests. It does not run `pnpm e2e`; CI does.
+- `pnpm check` runs, in order: the client type check, the type check of the client's config files, the E2E check (type check, ESLint and Prettier check of `playwright.config.ts` and `e2e/`, FIX-4 [#60](https://github.com/iamMikeLe/Code_Challenge_todo-app/issues/60)), then the client ESLint, the client Prettier check, and the client and server tests. It does not run `pnpm e2e`; CI does.
 - A failed tick or untick shows "Could not update the item." (FIX-3).
 
 ## Structure
