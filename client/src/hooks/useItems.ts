@@ -56,6 +56,7 @@ export const useItems = () => {
             setError(null);
         } catch {
             replaceItem((item) => ({ ...item, isDone: !isDone }));
+            setError("Could not update the item.");
         }
     };
 
