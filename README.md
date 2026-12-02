@@ -94,7 +94,3 @@ docs/ai-workflow.md        how the work moved from tasks to merged PRs
 - On a touchscreen laptop that also has a mouse, the row actions stay hidden until hover, so a tap can press a button that isn't visible.
 - If another row is being edited when a row is deleted, focus doesn't move to a neighbouring row.
 - The E2E run's temporary data folder is left behind when a server fails to start or when Playwright only lists the tests (`--list`), because the teardown doesn't run then; a failed test still cleans up.
-
-## Possible improvements
-
-- Long labels currently wrap onto several lines. A later version could truncate them and show the full label on hover or focus, with a touch-friendly alternative.
