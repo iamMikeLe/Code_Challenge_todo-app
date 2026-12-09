@@ -58,3 +58,32 @@ describe("POST /items/:id/done", () => {
         expect(fs.readFileSync(process.env.DB_FILE, "utf8")).toBe(before);
     });
 });
+
+describe("DELETE /items/done", () => {
+    it("deletes only the done items and returns their ids", async () => {
+        const before = (await request(app).get("/items")).body;
+        const doneIds = before.filter((item) => item.isDone).map((item) => item.id);
+        const openItems = before.filter((item) => !item.isDone);
+        expect(doneIds.length).toBeGreaterThan(0);
+
+        const response = await request(app).delete("/items/done");
+
+        expect(response.status).toBe(200);
+        expect([...response.body].sort()).toEqual([...doneIds].sort());
+        expect((await request(app).get("/items")).body).toEqual(openItems);
+        expect(JSON.parse(fs.readFileSync(process.env.DB_FILE, "utf8")).items).toEqual(openItems);
+    });
+
+    it("returns an empty list and changes nothing when no item is done", async () => {
+        const before = (await request(app).get("/items")).body;
+        expect(before.some((item) => item.isDone)).toBe(false);
+        const savedBefore = fs.readFileSync(process.env.DB_FILE, "utf8");
+
+        const response = await request(app).delete("/items/done");
+
+        expect(response.status).toBe(200);
+        expect(response.body).toEqual([]);
+        expect((await request(app).get("/items")).body).toEqual(before);
+        expect(fs.readFileSync(process.env.DB_FILE, "utf8")).toBe(savedBefore);
+    });
+});

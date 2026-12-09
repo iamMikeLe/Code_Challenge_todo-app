@@ -1,5 +1,14 @@
 import { useEffect, useState } from "react";
-import { addItem, deleteItem, getItems, markItemDone, markItemTodo, updateItemLabel, type Item } from "../api/items";
+import {
+    addItem,
+    deleteDoneItems,
+    deleteItem,
+    getItems,
+    markItemDone,
+    markItemTodo,
+    updateItemLabel,
+    type Item,
+} from "../api/items";
 import { sortItems } from "../items/sortItems";
 
 export const useItems = () => {
@@ -73,5 +82,26 @@ export const useItems = () => {
         }
     };
 
-    return { items, isLoading, error, add, editLabel, toggleDone, remove };
+    const clearDone = async () => {
+        const doneItems = storedItems.filter((item) => item.isDone);
+        const showAgain = (itemsToShow: Item[]) =>
+            setItems((currentItems) => [
+                ...currentItems,
+                ...itemsToShow.filter((itemToShow) => !currentItems.some((item) => item.id === itemToShow.id)),
+            ]);
+
+        setItems((currentItems) => currentItems.filter((item) => !item.isDone));
+        try {
+            const deletedIds = await deleteDoneItems();
+            setItems((currentItems) => currentItems.filter((item) => !deletedIds.includes(item.id)));
+            // An item ticked just before the clear may not be done on the server yet, so it wasn't deleted.
+            showAgain(doneItems.filter((item) => !deletedIds.includes(item.id)));
+            setError(null);
+        } catch {
+            showAgain(doneItems);
+            setError("Could not delete the done items.");
+        }
+    };
+
+    return { items, isLoading, error, add, editLabel, toggleDone, remove, clearDone };
 };

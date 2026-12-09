@@ -5,6 +5,7 @@ import { List } from "./components/List";
 import { ListItem } from "./components/ListItem";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
+import { ClearDoneItems } from "./components/ClearDoneItems";
 import { countItems } from "./items/countItems";
 import { useFocusAfterDelete } from "./hooks/useFocusAfterDelete";
 import { useItems } from "./hooks/useItems";
@@ -12,7 +13,7 @@ import styles from "./App.module.css";
 import "./global.css";
 
 export const App = () => {
-    const { items, isLoading, error, add, editLabel, toggleDone, remove } = useItems();
+    const { items, isLoading, error, add, editLabel, toggleDone, remove, clearDone } = useItems();
 
     const { todo, done } = countItems(items);
 
@@ -41,6 +42,11 @@ export const App = () => {
                             />
                         ))}
                     </div>
+                    <ClearDoneItems
+                        doneItems={done}
+                        onClearDone={clearDone}
+                        focusAfterClear={() => headerContainer.current?.querySelector("button")?.focus()}
+                    />
                 </List>
                 <Footer todoItems={todo} doneItems={done} />
             </Layout>
