@@ -22,6 +22,17 @@ app.post("/items/:id/done", (req, res) => {
     res.json(item.value());
 });
 
+// Registered before the default router, so it never reads "done" as an item id.
+app.delete("/items/done", (req, res) => {
+    const items = router.db.get("items");
+    const doneIds = items
+        .filter({ isDone: true })
+        .map("id")
+        .value();
+    items.remove({ isDone: true }).write();
+    res.json(doneIds);
+});
+
 app.use((req, res, next) => {
     if (req.method === "POST") {
         req.body.createdAt = Date.now();

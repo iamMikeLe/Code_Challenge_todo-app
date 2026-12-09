@@ -14,7 +14,7 @@ This repository is my solution to a React/TypeScript to-do code challenge, built
 
 # To-do app
 
-A to-do list. You can add items, tick them as done, edit their label and delete them. Open items are listed first, newest on top, and the footer counts the open and done items. Everything is saved on a small API server, so the list survives a reload.
+A to-do list. You can add items, tick them as done, edit their label, delete them, and clear all done items at once after confirming. Open items are listed first, newest on top, and the footer counts the open and done items. Everything is saved on a small API server, so the list survives a reload.
 
 How the work was done with AI, from task list to merged PR, is in [docs/ai-workflow.md](docs/ai-workflow.md).
 
@@ -69,7 +69,7 @@ client/
   src/components/stories/  Storybook stories
   src/App.tsx              connects the hook to the components
 server/
-  server.js                json-server with the "done" endpoint and createdAt
+  server.js                json-server with the "done" and "clear done" endpoints and createdAt
   db.json                  the data
 e2e/                       Playwright test
 docs/ai-workflow.md        how the work moved from tasks to merged PRs
@@ -83,6 +83,7 @@ docs/ai-workflow.md        how the work moved from tasks to merged PRs
 - **While editing, the form replaces the whole row**, so the input gets the full width. The task only says the edit button toggles with the form, so keeping the checkbox visible was the other option.
 - **`isDone` marks an item as done (S1).** `POST /items/:id/done` sets `isDone` to `true` and `finishedAt` to the current time; unticking sets `isDone` back to `false` and clears `finishedAt`. This is pending the client's answer.
 - **Ticking is optimistic.** The checkbox changes at once; a failed request rolls it back and shows "Could not update the item.". It first rolled back silently (F5); FIX-3 added the message so every failed action tells the user.
+- **Clearing done items is one request and optimistic (F10).** `DELETE /items/done` deletes every done item and returns their ids. The app removes them at once and brings them back with "Could not delete the done items." if the request fails. The confirm dialog is the native `<dialog>` element, so no dialog library is needed.
 - **The API base URL is a setting** (`VITE_API_URL`), so the app, the E2E test and parallel dev servers can point at any server.
 - **Tests use temporary data.** The server reads `DB_FILE`, so tests and dev servers work on a copy and never change `server/db.json`.
 
@@ -93,4 +94,5 @@ docs/ai-workflow.md        how the work moved from tasks to merged PRs
 - A successful add clears an earlier load error, so after a failed load the list can look complete while showing only the new item.
 - On a touchscreen laptop that also has a mouse, the row actions stay hidden until hover, so a tap can press a button that isn't visible.
 - If another row is being edited when a row is deleted, focus doesn't move to a neighbouring row.
+- Clearing twice before the first request returns can bring back items the server already deleted, if the first request fails. A reload fixes it.
 - The E2E run's temporary data folder is left behind when a server fails to start or when Playwright only lists the tests (`--list`), because the teardown doesn't run then; a failed test still cleans up.

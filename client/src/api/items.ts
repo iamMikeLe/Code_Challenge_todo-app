@@ -66,3 +66,11 @@ export const deleteItem = async (id: number): Promise<void> => {
         throw new Error(`Could not delete the item (status ${response.status})`);
     }
 };
+
+export const deleteDoneItems = async (): Promise<number[]> => {
+    const response = await fetch(`${apiUrl}/items/done`, { method: "DELETE" });
+    if (!response.ok) {
+        throw new Error(`Could not delete the done items (status ${response.status})`);
+    }
+    return (await response.json()) as number[];
+};
